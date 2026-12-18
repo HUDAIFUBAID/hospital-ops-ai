@@ -1,0 +1,11 @@
+factor,level,discharges,readmission_rate_pct
+Admission type,Emergency,30910,18.6
+Admission type,Planned,19094,16.9
+Department,Cardiology,6050,21.1
+Department,General Medicine,24084,20.2
+Department,Orthopedics,5535,16.6
+Department,General Surgery,8230,15.9
+Department,Obstetrics,1831,11.3
+Department,Pediatrics,4274,9.1
+Follow-up booked at discharge,No,24922,21.3
+Follow-up booked at discharge,Yes,25082,14.6

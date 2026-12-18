@@ -1,0 +1,6 @@
+branch_name,total_beds,avg_occupancy_pct,peak_occupancy_pct,days_above_90pct,days_over_capacity
+Dubai Marina,80,71.5,116.3,48.0,17.0
+Al Qusais,100,74.3,118.0,79.0,16.0
+Deira,120,74.9,110.8,79.0,8.0
+Bur Dubai,90,72.9,104.4,80.0,3.0
+Al Barsha,150,72.8,104.0,46.0,1.0

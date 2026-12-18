@@ -1,0 +1,32 @@
+{
+  "name": "Al Noor Health",
+  "dataColors": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
+  "foreground": "#191919",
+  "foregroundNeutralSecondary": "#666666",
+  "background": "#ffffff",
+  "backgroundLight": "#f9f9f9",
+  "tableAccent": "#257de0",
+  "good": "#0aac23",
+  "neutral": "#fbb315",
+  "bad": "#dc3c3d",
+  "maximum": "#1757ac",
+  "center": "#84b9f3",
+  "minimum": "#cce3fd",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#191919" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 26, "color": "#191919" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#666666" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#ffffff" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#e6e6e6" } }, "radius": 8 }],
+        "dropShadow": [{ "show": false }]
+      }
+    },
+    "page": {
+      "*": { "background": [{ "color": { "solid": { "color": "#f9f9f9" } }, "transparency": 0 }] }
+    }
+  }
+}

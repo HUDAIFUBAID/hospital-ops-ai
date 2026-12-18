@@ -1,0 +1,7 @@
+rejection_reason,rejected_claims,rejected_aed,share_of_rejections_pct
+No prior authorization,4096,74728516.0,20.5
+Diagnosis/procedure coding mismatch,5733,25463304.0,28.7
+Missing documentation,5377,24275998.0,26.9
+Service not covered by plan,1934,8088437.0,9.7
+Not medically necessary,1968,7806875.0,9.9
+Late submission,871,3423094.0,4.4

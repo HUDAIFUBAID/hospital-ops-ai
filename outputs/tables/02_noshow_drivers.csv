@@ -1,0 +1,19 @@
+factor,level,appointments,no_show_rate_pct
+Booking lead time,1) 0-2 days,68531,15.1
+Booking lead time,2) 3-7 days,73650,16.6
+Booking lead time,3) 8-14 days,54038,19.2
+Booking lead time,4) 15-30 days,38028,24.2
+Booking lead time,5) 31+ days,7583,36.3
+Insurance plan,Basic,96804,20.9
+Insurance plan,Enhanced,97302,17.1
+Insurance plan,Premium,47724,16.7
+Patient age,1) 0-17,37298,18.4
+Patient age,2) 18-30,35367,25.7
+Patient age,3) 31-59,112635,18.4
+Patient age,4) 60+,56530,14.5
+Ramadan,Ramadan,16827,23.4
+Ramadan,Rest of year,225003,18.2
+SMS reminder,Not sent,77181,24.7
+SMS reminder,Sent,164649,15.7
+Time of day,Core hours (9-19),185195,17.6
+Time of day,"Early/late (before 9, after 19)",56635,21.8

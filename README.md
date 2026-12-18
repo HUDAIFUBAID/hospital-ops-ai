@@ -1,0 +1,92 @@
+# Hospital & Clinic Operations Intelligence Platform (with AI Agent)
+
+UAE hospitals and clinics lose significant revenue and capacity to appointment no-shows,
+avoidable readmissions, unplanned patient surges and rejected insurance claims. The data
+to prevent these exists, but it is scattered and slow to analyze. This platform uses
+machine learning to flag risks before they happen, and an AI agent that lets managers ask
+questions in plain English and get answers in seconds.
+
+> **All data is synthetic.** "Al Noor Health" and "Insurer A-E" are fictional.
+> No real patient data is used, in line with UAE health-data privacy rules.
+
+## Progress
+- [x] Step 1 - Synthetic data + DuckDB database + data tests
+- [x] Step 2 - Data exploration: 8 business questions in SQL, 7 charts, findings
+- [x] Step 2B - Power BI 4-page dashboard, star schema, 20+ DAX measures, dashboard guide, recommendations worth AED 65M/year
+- [ ] Step 3 - ML: no-show, readmission, claim-rejection models
+- [ ] Step 4 - Forecast: ED load and bed occupancy
+- [ ] Step 5 - AI agent (SQL + ML models as tools)
+- [ ] Step 6 - Streamlit app + deployment
+
+## Data (2024-2025, 5 Dubai branches)
+| Table | Rows | What it holds |
+|---|---|---|
+| branches | 5 | Deira, Bur Dubai, Al Barsha, Dubai Marina, Al Qusais |
+| doctors | 120 | specialty, branch, experience |
+| patients | 40,000 | age, nationality group, insurer, plan, chronic conditions |
+| appointments | 260,000 | booking, lead time, SMS reminder, Attended / No-Show / Cancelled |
+| admissions | ~53,000 | department, diagnosis group, length of stay, follow-up booked |
+| ed_visits | ~172,000 | arrival time, triage level, wait minutes |
+| claims | ~250,000 | pre-approval, documents, coding, Approved / Rejected |
+
+Built-in UAE patterns: Ramadan (later hours, more no-shows), summer slowdown,
+flu-season ED surge, Sat-Sun weekend.
+
+## Run it
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows   (Mac/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+python generate_data.py         # creates data/raw/*.csv
+python load_to_duckdb.py        # creates data/hospital.duckdb
+python test_step1.py            # 30 data-quality checks
+python explore.py               # Step 2: runs sql/*.sql, saves outputs/
+python test_step2.py            # 21 checks: SQL re-checked with pandas
+python export_for_powerbi.py    # Step 2B: star schema CSVs for Power BI
+python recommendations.py       # Step 2B: actions with AED value
+python test_step2b.py           # 33 checks + the KPI values Power BI must show
+```
+
+## Step 2 - Key findings (synthetic data)
+![Money at risk](outputs/charts/01_money_at_risk.png)
+
+- **AED 360.8M at risk** over 2 years: readmissions AED 204.1M, rejected claims AED 143.8M, no-shows AED 12.8M
+- **No-shows:** 24.7% without an SMS reminder vs 15.7% with one; 36.3% when booked 31+ days ahead
+- **Readmissions:** booking a follow-up at discharge cuts 30-day readmissions from 21.3% to 14.6%
+- **Claims:** missing prior authorization is the #1 cause of rejected value (AED 74.7M)
+- **Capacity:** beds run at 71-75% on average, but individual branches went over capacity on 45 days in winter
+
+![No-show drivers](outputs/charts/03_noshow_drivers.png)
+![Bed occupancy](outputs/charts/05_bed_occupancy_trend.png)
+
+See `outputs/findings.md` for all numbers and `sql/` for the queries.
+
+## Step 2B - Power BI dashboard and recommendations
+- **Star schema:** 4 dimensions (date with Ramadan/season flags, branch, patient, doctor) + 5 facts
+- **DAX measures** in `powerbi/measures.dax`; build steps in `powerbi/POWERBI_GUIDE.md`
+- **Recommendations** (`outputs/recommendations.md`), estimated at **AED 65.1M per year**:
+
+| # | Action | Value / year |
+|---|---|---|
+| 1 | SMS reminder for every appointment | AED 1.0M |
+| 2 | Confirmation call for bookings 31+ days ahead | AED 92K |
+| 3 | Book a follow-up before every discharge | AED 19.3M |
+| 4 | Pre-submission claims checklist | AED 44.8M |
+| 5 | Winter surge beds and ED staff | Patient safety |
+
+Estimates compare groups; a pilot or A/B test should confirm them before rollout.
+
+### Power BI dashboard (4 pages, calendar years 2024-2025)
+Slicers on every page: Year, Branch, Season (flu season / summer / rest of year).
+
+**1. Overview - Where are we losing money?**
+![Overview](powerbi/screenshots/1_overview.png)
+
+**2. No-shows - Who misses appointments and why?**
+![No-shows](powerbi/screenshots/2_no_shows.png)
+
+**3. Beds & Emergency - Can we cope with demand?**
+![Beds and Emergency](powerbi/screenshots/3_beds_emergency.png)
+
+**4. Claims - Why are insurers not paying us?**
+![Claims](powerbi/screenshots/4_claims.png)
