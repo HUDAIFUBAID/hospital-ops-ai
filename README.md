@@ -13,7 +13,7 @@ questions in plain English and get answers in seconds.
 - [x] Step 1 - Synthetic data + DuckDB database + data tests
 - [x] Step 2 - Data exploration: 8 business questions in SQL, 7 charts, findings
 - [x] Step 2B - Power BI 4-page dashboard, star schema, 20+ DAX measures, dashboard guide, recommendations worth AED 65M/year
-- [ ] Step 3 - ML: no-show, readmission, claim-rejection models
+- [x] Step 3 - ML: no-show, readmission, claim-rejection models + SHAP explanations
 - [ ] Step 4 - Forecast: ED load and bed occupancy
 - [ ] Step 5 - AI agent (SQL + ML models as tools)
 - [ ] Step 6 - Streamlit app + deployment
@@ -45,6 +45,8 @@ python test_step2.py            # 21 checks: SQL re-checked with pandas
 python export_for_powerbi.py    # Step 2B: star schema CSVs for Power BI
 python recommendations.py       # Step 2B: actions with AED value
 python test_step2b.py           # 33 checks + the KPI values Power BI must show
+python train_models.py          # Step 3: trains 3 models, saves models/ and outputs/ml/
+python test_step3.py            # 37 checks: leakage, accuracy, common sense
 ```
 
 ## Step 2 - Key findings (synthetic data)
@@ -90,3 +92,28 @@ Slicers on every page: Year, Branch, Season (flu season / summer / rest of year)
 
 **4. Claims - Why are insurers not paying us?**
 ![Claims](powerbi/screenshots/4_claims.png)
+
+## Step 3 - Machine learning (predict problems before they happen)
+Three models, each trained on **Jan 2024 - Jun 2025** and tested on **Jul - Dec 2025**
+(months the model never saw). Logistic Regression (baseline) vs LightGBM, best one kept.
+
+| Model | Used when | Winner | ROC AUC | Top-20% capture* |
+|---|---|---|---|---|
+| No-show | day before the appointment | LightGBM | 0.67 | 37% of no-shows |
+| 30-day readmission | at discharge | Logistic Regression | 0.66 | 37% of readmissions |
+| Claim rejection | before sending to insurer | LightGBM | 0.86 | 81% of rejections |
+
+\*If staff act only on the 20% highest-risk cases, this is the share of all real problems they reach (random = 20%).
+
+- **Claims:** checking just 1 in 5 claims before sending catches 4 in 5 rejections.
+- **No-shows:** the riskiest 20% of appointments miss 34% of the time vs 8% for the safest 20%.
+- **Why the model flags a case (SHAP):** past no-shows, long booking lead time and no SMS for no-shows;
+  age, no follow-up booked and diabetes/heart disease for readmissions; missing pre-approval,
+  incomplete documents and coding mismatch for claims.
+- No data leakage: patient history uses only earlier visits, and discharges from Dec 2025 are left out (no time to return yet).
+- `ml/predict.py` returns a risk score plus the top 3 reasons for any case; the AI agent (Step 5) will use it.
+
+![No-show drivers](outputs/ml/shap_no_show.png)
+
+Full results: `outputs/ml/model_report.md`. Run `python train_models.py` then `python test_step3.py` (37 checks).
+

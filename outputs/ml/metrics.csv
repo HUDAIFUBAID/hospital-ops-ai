@@ -1,0 +1,7 @@
+model,algorithm,roc_auc,pr_auc,brier,top20_capture
+no_show,logistic_regression,0.6679,0.3184,0.1423,0.3653
+no_show,lightgbm,0.6704,0.323,0.1416,0.3664
+readmission,logistic_regression,0.6634,0.3169,0.1398,0.3655
+readmission,lightgbm,0.6492,0.3024,0.142,0.3573
+claim_rejection,logistic_regression,0.86,0.4928,0.0525,0.8054
+claim_rejection,lightgbm,0.8628,0.5008,0.0517,0.8114
