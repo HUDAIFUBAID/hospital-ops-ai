@@ -14,7 +14,7 @@ questions in plain English and get answers in seconds.
 - [x] Step 2 - Data exploration: 8 business questions in SQL, 7 charts, findings
 - [x] Step 2B - Power BI 4-page dashboard, star schema, 20+ DAX measures, dashboard guide, recommendations worth AED 65M/year
 - [x] Step 3 - ML: no-show, readmission, claim-rejection models + SHAP explanations
-- [ ] Step 4 - Forecast: ED load and bed occupancy
+- [x] Step 4 - Forecast: ED visits and bed occupancy, Jan-Mar 2026, with 80% ranges
 - [ ] Step 5 - AI agent (SQL + ML models as tools)
 - [ ] Step 6 - Streamlit app + deployment
 
@@ -47,6 +47,8 @@ python recommendations.py       # Step 2B: actions with AED value
 python test_step2b.py           # 33 checks + the KPI values Power BI must show
 python train_models.py          # Step 3: trains 3 models, saves models/ and outputs/ml/
 python test_step3.py            # 37 checks: leakage, accuracy, common sense
+python forecast.py              # Step 4: 90-day ED + bed forecast, saves outputs/forecast/
+python test_step4.py            # 31 checks: matches SQL, no leakage, beats baseline
 ```
 
 ## Step 2 - Key findings (synthetic data)
@@ -116,4 +118,23 @@ Three models, each trained on **Jan 2024 - Jun 2025** and tested on **Jul - Dec 
 ![No-show drivers](outputs/ml/shap_no_show.png)
 
 Full results: `outputs/ml/model_report.md`. Run `python train_models.py` then `python test_step3.py` (37 checks).
+
+## Step 4 - Forecast: ED visits and bed occupancy (next 90 days)
+Poisson regression per branch per day (growth trend, month, weekday, Ramadan), compared with a
+"same weekday last year" baseline. **Backtest:** trained up to 30 Sep 2025, forecast Oct-Dec 2025.
+
+| Forecast | Model error (network, per day) | Baseline error | 80% range covered |
+|---|---|---|---|
+| ED visits | **5.5%** | 9.3% | 83% |
+| Beds occupied | **4.9%** | 7.2% | 78% |
+
+**Jan-Mar 2026 outlook:** about 300 ED visits a day in Jan-Feb (vs 283-286 last year) and bed
+occupancy of 92% in January (88% last year). Expect about **50 branch-days over capacity** in Jan-Mar
+(27 last winter), most at Deira and Al Qusais. Plan surge beds and Friday/Saturday ED shifts before January.
+
+![Backtest](outputs/forecast/01_backtest_ed.png)
+![Bed occupancy forecast](outputs/forecast/03_bed_occupancy_forecast.png)
+
+Every branch and day, with low/high range and chance of over capacity: `outputs/forecast/forecast_daily_by_branch.csv`.
+Full results: `outputs/forecast/forecast_report.md`.
 

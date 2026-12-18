@@ -1,0 +1,36 @@
+{
+  "ed_visits": {
+    "target": "ed_visits",
+    "test_days": 92,
+    "mape_branch_day_model": 0.1182,
+    "mape_branch_day_naive": 0.1713,
+    "mape_network_day_model": 0.055,
+    "mape_network_day_naive": 0.0926,
+    "interval_coverage_80": 0.8261,
+    "band_ratio": [
+      0.8092,
+      1.1972
+    ],
+    "final_band_ratio": [
+      0.8259,
+      1.19
+    ]
+  },
+  "beds_occupied": {
+    "target": "beds_occupied",
+    "test_days": 92,
+    "mape_branch_day_model": 0.0961,
+    "mape_branch_day_naive": 0.1311,
+    "mape_network_day_model": 0.0491,
+    "mape_network_day_naive": 0.0717,
+    "interval_coverage_80": 0.7783,
+    "band_ratio": [
+      0.8574,
+      1.143
+    ],
+    "final_band_ratio": [
+      0.8467,
+      1.1395
+    ]
+  }
+}
