@@ -15,7 +15,7 @@ questions in plain English and get answers in seconds.
 - [x] Step 2B - Power BI 4-page dashboard, star schema, 20+ DAX measures, dashboard guide, recommendations worth AED 65M/year
 - [x] Step 3 - ML: no-show, readmission, claim-rejection models + SHAP explanations
 - [x] Step 4 - Forecast: ED visits and bed occupancy, Jan-Mar 2026, with 80% ranges
-- [ ] Step 5 - AI agent (SQL + ML models as tools)
+- [x] Step 5 - AI agent: plain-English questions answered with SQL, forecast and ML tools (Gemini + failover)
 - [ ] Step 6 - Streamlit app + deployment
 
 ## Data (2024-2025, 5 Dubai branches)
@@ -49,6 +49,8 @@ python train_models.py          # Step 3: trains 3 models, saves models/ and out
 python test_step3.py            # 37 checks: leakage, accuracy, common sense
 python forecast.py              # Step 4: 90-day ED + bed forecast, saves outputs/forecast/
 python test_step4.py            # 31 checks: matches SQL, no leakage, beats baseline
+python ask.py "Which branch lost the most to no-shows?"   # Step 5: AI agent (needs .env)
+python test_step5.py            # 33 offline checks + 4 live questions
 ```
 
 ## Step 2 - Key findings (synthetic data)
@@ -137,4 +139,21 @@ occupancy of 92% in January (88% last year). Expect about **50 branch-days over 
 
 Every branch and day, with low/high range and chance of over capacity: `outputs/forecast/forecast_daily_by_branch.csv`.
 Full results: `outputs/forecast/forecast_report.md`.
+
+## Step 5 - AI agent: ask the data in plain English
+A manager types a question; the agent decides which tool to use, gets the real numbers, and answers.
+
+| Tool | Used for | Example question |
+|---|---|---|
+| `run_sql` (read-only) | history 2024-2025 | "Which branch lost the most money to no-shows in 2025?" |
+| `get_forecast` | Jan-Mar 2026 | "Will Deira run out of beds in January?" |
+| `predict_risk` | Step 3 models + SHAP reasons | "How risky is a claim sent without pre-approval? Why?" |
+| `get_recommendations` | Step 2B savings plan | "What should we fix first and how much will it save?" |
+
+- **Never guesses numbers:** every number comes from a tool, and the SQL it ran is shown under the answer.
+- **Safe:** the database is opened read-only, and anything other than one SELECT query is blocked (tested).
+- **Free and reliable:** Gemini (free tier) is the main model. Each Gemini model has its own free quota, so the agent chains newest Flash -> Flash-Lite -> older Flash, then Groq or a
+  local Ollama model. The newest Gemini Flash model is picked automatically.
+- Setup: copy `.env.example` to `.env`, paste your free Gemini key (aistudio.google.com/apikey),
+  run `python ask.py --check`, then `python ask.py`.
 
