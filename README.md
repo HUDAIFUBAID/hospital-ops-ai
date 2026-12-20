@@ -16,7 +16,7 @@ questions in plain English and get answers in seconds.
 - [x] Step 3 - ML: no-show, readmission, claim-rejection models + SHAP explanations
 - [x] Step 4 - Forecast: ED visits and bed occupancy, Jan-Mar 2026, with 80% ranges
 - [x] Step 5 - AI agent: plain-English questions answered with SQL, forecast and ML tools (Gemini + failover)
-- [ ] Step 6 - Streamlit app + deployment
+- [x] Step 6 - Streamlit web app: dashboard, forecast, risk checker, AI chat
 
 ## Data (2024-2025, 5 Dubai branches)
 | Table | Rows | What it holds |
@@ -51,6 +51,8 @@ python forecast.py              # Step 4: 90-day ED + bed forecast, saves output
 python test_step4.py            # 31 checks: matches SQL, no leakage, beats baseline
 python ask.py "Which branch lost the most to no-shows?"   # Step 5: AI agent (needs .env)
 python test_step5.py            # 33 offline checks + 4 live questions
+streamlit run streamlit_app.py  # Step 6: the web app on http://localhost:8501
+python test_step6.py            # 22 checks: every page loads, numbers match Power BI
 ```
 
 ## Step 2 - Key findings (synthetic data)
@@ -156,4 +158,14 @@ A manager types a question; the agent decides which tool to use, gets the real n
   local Ollama model. The newest Gemini Flash model is picked automatically.
 - Setup: copy `.env.example` to `.env`, paste your free Gemini key (aistudio.google.com/apikey),
   run `python ask.py --check`, then `python ask.py`.
+
+## Step 6 - Web app (Streamlit)
+One app with 5 pages: **Overview** (KPIs, money at risk, filters by year and branch), **Forecast 2026**
+(ED visits and bed occupancy with 80% ranges, highest-risk days), **Risk checker** (type in an appointment,
+discharge or claim -> risk %, top 3 reasons and a suggested action), **Ask the AI** (chat with the Step 5
+agent; the SQL behind every answer is shown) and **About**.
+
+- Same numbers as the Power BI dashboard (tested): 18.6% no-show, 17.9% readmission, 73.4% occupancy, 8.0% rejection.
+- On Streamlit Cloud the database is rebuilt on first start from `generate_data.py` (fixed seed = identical data).
+- The Gemini key is stored in Streamlit **Secrets**, never in the code.
 

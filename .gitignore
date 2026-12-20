@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 powerbi/data/
 .env
+.streamlit/secrets.toml
