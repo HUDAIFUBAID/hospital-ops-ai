@@ -14,7 +14,7 @@ from agent.llm import available_providers
 def show(res):
     print("\n" + res.answer)
     tools = ", ".join(s["tool"] for s in res.steps) or "none"
-    print(f"\n  (model: {res.provider} | tools used: {tools})")
+    print(f"\n  (model: {res.provider} | {res.seconds:.0f}s | tools used: {tools})")
     for q in res.sql:
         print("  SQL: " + " ".join(q.split())[:400])
 

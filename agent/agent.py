@@ -10,6 +10,7 @@ Every answer comes with a trace (which tools were used, the SQL that ran),
 so a manager can check where each number came from.
 """
 import json
+import time
 from dataclasses import dataclass, field
 
 from agent.llm import available_providers, chat_with_failover
@@ -38,6 +39,7 @@ How to work:
 class AgentResult:
     answer: str
     provider: str = ""
+    seconds: float = 0.0
     steps: list = field(default_factory=list)   # [{"tool": name, "args": {...}, "result_preview": "..."}]
 
     @property
@@ -63,13 +65,15 @@ class HospitalAgent:
         messages += history or []
         messages.append({"role": "user", "content": question})
         steps, used = [], ""
+        t_start = time.time()
         for _ in range(MAX_ROUNDS):
             resp, provider = chat_with_failover(self.providers, messages, TOOL_SPECS, log=self.log)
             used = repr(provider)
             msg = resp.choices[0].message
             calls = msg.tool_calls or []
             if not calls:
-                return AgentResult(answer=(msg.content or "").strip(), provider=used, steps=steps)
+                return AgentResult(answer=(msg.content or "").strip(), provider=used, steps=steps,
+                                   seconds=round(time.time() - t_start, 1))
             # keep the assistant turn exactly as returned (Gemini needs its hidden 'thought signatures')
             messages.append(msg.model_dump(exclude_none=True))
             for c in calls:
@@ -83,4 +87,5 @@ class HospitalAgent:
                 self.log(f"[tool] {c.function.name} {json.dumps(args)[:200]}")
                 messages.append({"role": "tool", "tool_call_id": c.id, "content": result})
         return AgentResult(answer="Sorry - I could not finish this question in time. Try asking it in a "
-                                  "simpler or more specific way.", provider=used, steps=steps)
+                                  "simpler or more specific way.", provider=used, steps=steps,
+                           seconds=round(time.time() - t_start, 1))

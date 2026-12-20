@@ -107,7 +107,8 @@ def available_providers(verbose=False):
         model = os.getenv(cfg["model_env"]) or cfg.get("default_model")
         if not key or (name == "ollama" and not model):
             continue                                   # not set up -> skip
-        client = OpenAI(api_key=key, base_url=cfg["base_url"], timeout=45, max_retries=0)
+        client = OpenAI(api_key=key, base_url=cfg["base_url"], timeout=float(os.getenv("LLM_TIMEOUT", "20")),
+                        max_retries=0)
         models = [m.strip() for m in model.split(",")] if model else []
         if name == "gemini" and not models:
             try:
@@ -123,21 +124,40 @@ def available_providers(verbose=False):
     return out
 
 
+# A model that was slow, busy or out of quota is skipped for a while, so the next
+# questions go straight to a model that works (instead of waiting on the slow one again).
+COOLDOWN_SECONDS = 300
+_cooldown_until = {}
+
+
+def _available_now(providers):
+    now = time.time()
+    ready = [p for p in providers if _cooldown_until.get(repr(p), 0) <= now]
+    resting = [p for p in providers if p not in ready]
+    return ready + resting            # resting ones are still tried last, if everything else fails
+
+
 def chat_with_failover(providers, messages, tools, log=None):
     """Try each provider in turn. Returns (response, provider)."""
     errors = []
-    for p in providers:
+    for p in _available_now(providers):
         for attempt in range(2):                       # one quick retry only on a 5xx server error
             try:
-                return p.chat(messages, tools), p
+                t0 = time.time()
+                resp = p.chat(messages, tools)
+                p.last_seconds = round(time.time() - t0, 1)
+                return resp, p
             except FAILOVER_ERRORS as e:
                 errors.append(f"{p}: {type(e).__name__}")
-                break                                  # quota used up / down -> next model
+                _cooldown_until[repr(p)] = time.time() + COOLDOWN_SECONDS
+                break                                  # slow / quota used up / down -> next model
             except APIStatusError as e:
                 errors.append(f"{p}: HTTP {e.status_code}")
                 if e.status_code >= 500 and attempt == 0:
-                    time.sleep(2)
+                    time.sleep(1)
                     continue
+                if e.status_code >= 500:
+                    _cooldown_until[repr(p)] = time.time() + COOLDOWN_SECONDS
                 break
         if log:
             log(f"[failover] {p} failed -> trying next provider")

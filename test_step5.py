@@ -132,11 +132,18 @@ res = HospitalAgent(providers=[loop]).ask("never ending")
 check("agent stops after 8 rounds instead of looping forever", loop.calls == 8 and "could not finish" in res.answer)
 
 print("\n[A4] Failover: if Gemini is busy, the backup answers")
+import agent.llm as _llm  # noqa: E402
+_llm._cooldown_until.clear()
 busy = FakeProvider("gemini", fail=True)
 backup = FakeProvider("groq", [completion(content="Answer from backup.")])
 res = HospitalAgent(providers=[busy, backup]).ask("hello")
 check("busy provider -> goes straight to the backup (no wasted retries)",
       res.answer == "Answer from backup." and busy.calls == 1 and res.provider == "groq:fake")
+again = FakeProvider("groq", [completion(content="Second answer.")])
+busy_calls_before = busy.calls
+res2 = HospitalAgent(providers=[busy, again]).ask("hello again")
+check("a busy model is skipped for 5 minutes (next question goes straight to a working one)",
+      res2.answer == "Second answer." and busy.calls == busy_calls_before)
 try:
     HospitalAgent(providers=[FakeProvider("a", fail=True), FakeProvider("b", fail=True)]).ask("hello")
     check("all providers down -> clear error message", False)

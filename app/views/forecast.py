@@ -15,9 +15,9 @@ st.caption("Poisson regression per branch per day (growth, month, weekday, Ramad
 bt = json.load(open(os.path.join(d.FORECAST, "backtest_results.json")))
 c = st.columns(3)
 c[0].metric("ED forecast error (backtest)", f"{bt['ed_visits']['mape_network_day_model']:.1%}",
-            f"baseline {bt['ed_visits']['mape_network_day_naive']:.1%}", delta_color="off")
+            f"baseline {bt['ed_visits']['mape_network_day_naive']:.1%}", delta_color="off", delta_arrow="off")
 c[1].metric("Beds forecast error (backtest)", f"{bt['beds_occupied']['mape_network_day_model']:.1%}",
-            f"baseline {bt['beds_occupied']['mape_network_day_naive']:.1%}", delta_color="off")
+            f"baseline {bt['beds_occupied']['mape_network_day_naive']:.1%}", delta_color="off", delta_arrow="off")
 c[2].metric("80% range really covered", f"{bt['ed_visits']['interval_coverage_80']:.0%}")
 
 f, h = d.forecast_daily(), d.history_daily()

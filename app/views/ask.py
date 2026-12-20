@@ -75,7 +75,7 @@ if question:
         try:
             res = agent.ask(question, history=history)
             msg = {"role": "assistant", "content": res.answer or "(no answer)", "steps": res.steps,
-                   "provider": res.provider}
+                   "provider": f"{res.provider} in {res.seconds:.0f} seconds"}
         except AllProvidersFailed:
             msg = {"role": "assistant", "content": "The free AI quota is busy right now. Please wait a minute "
                                                    "and ask again."}
