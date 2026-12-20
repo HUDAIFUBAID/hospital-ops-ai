@@ -41,7 +41,7 @@ def main():
     agent = HospitalAgent(log=lambda m: print("  " + m))
     if len(sys.argv) > 1:
         return show(agent.ask(" ".join(sys.argv[1:])))
-    print("Al Noor Health AI agent - ask a question (type 'exit' to stop)")
+    print("Hospital Ops AI agent - ask a question (type 'exit' to stop)")
     while True:
         try:
             q = input("\nYou: ").strip()

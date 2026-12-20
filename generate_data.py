@@ -2,7 +2,7 @@
 STEP 1A - Generate synthetic hospital data
 ==========================================
 Creates fake (but realistic) data for a fictional Dubai healthcare group,
-"Al Noor Health" (5 branches), for 2 years: 2024-01-01 to 2025-12-31.
+a fictional hospital group (5 branches), for 2 years: 2024-01-01 to 2025-12-31.
 
 ALL DATA IS SYNTHETIC. No real patients, doctors or insurers.
 

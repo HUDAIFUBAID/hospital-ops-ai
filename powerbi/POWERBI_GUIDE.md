@@ -45,7 +45,7 @@ Then:
 
 ## Part 4 - Theme (2 min)
 
-View -> Themes -> **Browse for themes** -> `al_noor_theme.json`
+View -> Themes -> **Browse for themes** -> `hospital_ops_theme.json`
 
 ## Part 5 - Build the 4 pages
 
@@ -93,7 +93,7 @@ Use **Sync slicers** (View -> Sync slicers) so filters follow you across pages.
 - Page title text box on each page with the question it answers (e.g. "Why are insurers not paying us?")
 - One color for data (blue); keep red only for alerts (over capacity, rejections)
 - Tooltips: add the matching rate measure to every bar chart tooltip
-- Add a small text: "Synthetic data - fictional Al Noor Health"
+- Add a small text: "Synthetic data - fictional hospital group"
 - Save as `powerbi/Hospital_Operations_Dashboard.pbix`
 
 ## Part 7 - Test (testing phase)

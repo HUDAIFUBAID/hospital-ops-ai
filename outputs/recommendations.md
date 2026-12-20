@@ -1,4 +1,4 @@
-# Recommendations - Al Noor Health (synthetic data)
+# Recommendations - 5-branch Dubai hospital group (synthetic data)
 
 **Estimated value of recommendations 1-4: AED 65.1M per year.**
 

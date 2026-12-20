@@ -6,7 +6,7 @@ to prevent these exists, but it is scattered and slow to analyze. This platform 
 machine learning to flag risks before they happen, and an AI agent that lets managers ask
 questions in plain English and get answers in seconds.
 
-> **All data is synthetic.** "Al Noor Health" and "Insurer A-E" are fictional.
+> **All data is synthetic.** The hospital group (5 branches in Dubai) and "Insurer A-E" are fictional.
 > No real patient data is used, in line with UAE health-data privacy rules.
 
 ## Progress

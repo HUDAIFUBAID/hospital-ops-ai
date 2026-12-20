@@ -26,6 +26,6 @@ pages = [
 ]
 nav = st.navigation(pages)
 with st.sidebar:
-    st.markdown("### 🏥 Al Noor Health")
+    st.markdown("### 🏥 Hospital Ops AI")
     st.caption("Operations intelligence - synthetic data for a portfolio project")
 nav.run()

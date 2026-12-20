@@ -124,7 +124,7 @@ con.close()
 
 # ---- write report
 total = sum(r["impact"] for r in recs if r["impact"])
-lines = ["# Recommendations - Al Noor Health (synthetic data)", "",
+lines = ["# Recommendations - 5-branch Dubai hospital group (synthetic data)", "",
          f"**Estimated value of recommendations 1-4: {aed(total)} per year.**", "",
          "| # | Recommendation | Value per year | Owner | Effort |", "|---|---|---|---|---|"]
 for i, r in enumerate(recs, 1):

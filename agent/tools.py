@@ -23,7 +23,7 @@ FORECAST_CSV = os.path.join(ROOT, "outputs", "forecast", "forecast_daily_by_bran
 MAX_ROWS = 200
 
 SCHEMA_NOTES = """
-Notes (synthetic data for 'Al Noor Health', 5 branches in Dubai, 1 Jan 2024 - 31 Dec 2025):
+Notes (synthetic data for a fictional hospital group, 5 branches in Dubai, 1 Jan 2024 - 31 Dec 2025):
 - branches: B01 Deira (120 beds), B02 Bur Dubai (90), B03 Al Barsha (150), B04 Dubai Marina (80), B05 Al Qusais (100).
   Join branch_id to branches to show branch_name.
 - appointments.status is 'Attended', 'No-Show' or 'Cancelled'. No-show rate = No-Show / (Attended + No-Show)

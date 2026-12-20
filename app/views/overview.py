@@ -7,7 +7,7 @@ from app.data import chart_style
 
 
 st.title("Where are we losing money?")
-st.caption("Al Noor Health - 5 hospitals in Dubai - synthetic data, Jan 2024 - Dec 2025")
+st.caption("Hospital Ops AI - a 5-branch hospital group in Dubai - synthetic data, Jan 2024 - Dec 2025")
 
 c1, c2 = st.columns([1, 3])
 years = c1.multiselect("Year", [2024, 2025], default=[2024, 2025])

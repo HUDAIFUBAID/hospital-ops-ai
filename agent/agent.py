@@ -17,7 +17,7 @@ from agent.tools import TOOL_SPECS, call_tool, get_database_schema
 
 MAX_ROUNDS = 8
 
-SYSTEM_PROMPT = """You are the operations analyst for Al Noor Health, a group of 5 hospitals in Dubai
+SYSTEM_PROMPT = """You are the operations analyst for a group of 5 hospitals in Dubai
 (Deira, Bur Dubai, Al Barsha, Dubai Marina, Al Qusais). You answer managers' questions with numbers
 from the hospital's own data. The data is synthetic (made for a portfolio project) and covers
 1 Jan 2024 - 31 Dec 2025; the forecast covers 1 Jan - 31 Mar 2026.
